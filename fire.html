@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Firebase Test</title>
+  </head>
+  <body>
+    <h1>Firebase Test</h1>
+
+    <button onclick="writeData()">Write</button>
+    <button onclick="readData()">Read</button>
+
+    <pre id="output"></pre>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCrc5BLmpgHsxTOAOq0Cs1bKL-mlYCrx4s",
+        authDomain: "students-e48fb.firebaseapp.com",
+        projectId: "students-e48fb",
+        storageBucket: "students-e48fb.firebasestorage.app",
+        messagingSenderId: "1056152460715",
+        appId: "1:1056152460715:web:31f114d5dc26da286f86ee",
+        measurementId: "G-JHS4RP4FWD",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const out = document.getElementById("output");
+
+      window.writeData = async () => {
+        await setDoc(doc(db, "test", "user1"), {
+          name: "Vitalik",
+          time: new Date().toString(),
+        });
+        out.innerText = "✅ written";
+      };
+
+      window.readData = async () => {
+        const snap = await getDoc(doc(db, "test", "user1"));
+        out.innerText = JSON.stringify(snap.data(), null, 2);
+      };
+    </script>
+  </body>
+</html>
